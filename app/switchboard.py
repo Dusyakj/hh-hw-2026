@@ -65,14 +65,13 @@ class Switchboard:
             raise ValueError("raw_call must contain 6 comma-separated fields")
         if any(not part for part in parts):
             raise ValueError("raw_call fields cannot be empty")
+        if not all(char.isalpha() or char.isspace() for char in parts[1]):
+            raise ValueError("caller fullname must contain only letters and spaces")
+        if not all(char.isalpha() or char.isspace() for char in parts[4]):
+            raise ValueError("receiver fullname must contain only letters and spaces")
         if not parts[2].startswith("+") or not parts[5].startswith("+"):
             raise ValueError("phone fields must start with '+'")
+        if not parts[2][1:].isdigit() or not parts[5][1:].isdigit():
+            raise ValueError("phone fields must contain only digits after '+'")
 
-        return (
-            parts[0],
-            parts[1],
-            parts[2],
-            parts[3],
-            parts[4],
-            parts[5],
-        )
+        return tuple(parts)
